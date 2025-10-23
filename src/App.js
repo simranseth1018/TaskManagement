@@ -1,25 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import FileUpload from './components/FileUpload';
+import ResultsView from './components/ResultsView';
+import './styles.css';
 
 function App() {
+  const [analysisResult, setAnalysisResult] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="app-container">
+      <header>
+        <h1>Automated Resume Screener</h1>
       </header>
+      
+      <main>
+        <FileUpload onAnalysisComplete={setAnalysisResult} />
+        {analysisResult && <ResultsView result={analysisResult} />}
+      </main>
     </div>
   );
 }
 
-export default App;
+export default App;  // Make sure App is exported
